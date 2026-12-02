@@ -1,112 +1,358 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salão de Beleza</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Studio Bella Rosa</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#fff7fb,#fbe9f1,#f8d7e5);
+    min-height:100vh;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero span{
+    background:#f6d1df;
+    color:#af5b7c;
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.hero h1{
+    margin-top:20px;
+    color:#c05c8a;
+    font-size:56px;
+}
+
+.hero p{
+    color:#777;
+    margin-top:10px;
+    font-size:18px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:25px;
+    padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+h2{
+    color:#b35881;
+    margin-bottom:10px;
+}
+
+.descricao{
+    color:#888;
+    margin-bottom:20px;
+}
+
+.formulario{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input{
+    padding:15px;
+    border:1px solid #f2c4d6;
+    border-radius:12px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border-color:#c05c8a;
+}
+
+button{
+    background:#c05c8a;
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:15px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a84d75;
+    transform:translateY(-2px);
+}
+
+.titulo-lista{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#f9e4ec;
+}
+
+th{
+    padding:15px;
+    text-align:left;
+    color:#b35881;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #f0f0f0;
+}
+
+tr:hover{
+    background:#fff6fa;
+}
+
+footer{
+    text-align:center;
+    color:#999;
+    padding:30px;
+}
+</style>
 </head>
+
 <body>
 
-    <main class="container">
+<header class="topo">
+    <div class="logo">✂ Studio Bella Rosa</div>
 
-        <header class="cabecalho">
-            <h1>Salão de Beleza</h1>
-            <p>Gerenciamento de clientes</p>
-        </header>
+    <nav>
+        <a href="#">Início</a>
+        <a href="#">Serviços</a>
+        <a href="#">Profissionais</a>
+        <a href="#">Contato</a>
+    </nav>
 
-        <section class="card">
-            <h2>Cadastrar cliente</h2>
-            <p class="descricao">Preencha os dados para adicionar um novo cliente.</p>
+    <button class="agendar">
+        Agendar horário
+    </button>
+</header>
 
-            <div class="formulario">
-                <input type="text" id="nome" placeholder="Nome completo">
-                <input type="text" id="telefone" placeholder="Telefone">
-                <input type="email" id="email" placeholder="E-mail">
+<section class="hero">
 
-                <button onclick="cadastrarCliente()">Cadastrar cliente</button>
-            </div>
-        </section>
+    <div class="hero-texto">
 
-        <section class="card">
-            <div class="titulo-lista">
-                <div>
-                    <h2>Clientes cadastrados</h2>
-                    <p class="descricao">Consulte os clientes registrados no sistema.</p>
-                </div>
+        <span>SALÃO DE BELEZA • COLINAS DO TOCANTINS</span>
 
-                <button class="botao-atualizar" onclick="carregarClientes()">
-                    Atualizar lista
-                </button>
-            </div>
+        <h1>
+            Cabelo, unhas e autoestima em dia.
+        </h1>
 
-            <div class="tabela-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Id</th>
-                            <th>Nome</th>
-                            <th>Telefone</th>
-                            <th>E-mail</th>
-                        </tr>
-                    </thead>
+        <p>
+            Corte, coloração, manicure e tratamentos
+            feitos por profissionais especializados.
+        </p>
 
-                    <tbody id="listaClientes"></tbody>
-                </table>
-            </div>
-        </section>
+        <div class="hero-acoes">
 
-    </main>
+            <button>
+                Agendar horário
+            </button>
 
-    <script>
-        const API = "/api/clientes";
+            <button class="btn-claro">
+                Ver serviços
+            </button>
 
-        async function carregarClientes() {
-            const resposta = await fetch(API);
-            const clientes = await resposta.json();
+        </div>
 
-            const tabela = document.getElementById("listaClientes");
-            tabela.innerHTML = "";
+    </div>
 
-            clientes.forEach(c => {
-                const linha = document.createElement("tr");
+    <div class="hero-direita">
 
-                linha.innerHTML =
-                    "<td>" + c.id + "</td>" +
-                    "<td>" + c.nome + "</td>" +
-                    "<td>" + c.telefone + "</td>" +
-                    "<td>" + c.email + "</td>";
+        <div class="circulo">
+            ✂
+        </div>
 
-                tabela.appendChild(linha);
-            });
-        }
-    
-        async function cadastrarCliente() {
-            const nome = document.getElementById("nome").value;
-            const telefone = document.getElementById("telefone").value;
-            const email = document.getElementById("email").value;
+        <div class="servicos-box">
 
-            if (!nome || !telefone || !email) {
-                alert("Preencha todos os campos!");
-                return;
-            }
+            <h3>Serviços populares</h3>
 
-            await fetch(API, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ nome, telefone, email })
-            });
+            <p>Corte Feminino</p>
+            <p>Escova Modelada</p>
+            <p>Coloração</p>
+            <p>Mechas e Luzes</p>
 
-            document.getElementById("nome").value = "";
-            document.getElementById("telefone").value = "";
-            document.getElementById("email").value = "";
+        </div>
 
-            carregarClientes();
-        }
+    </div>
 
-        carregarClientes();
-    </script>
+</section>
+
+<section class="destaques">
+
+    <div class="item">
+        <h3>💇 Cabelos</h3>
+        <p>Tratamentos modernos e personalizados.</p>
+    </div>
+
+    <div class="item">
+        <h3>💅 Unhas</h3>
+        <p>Manicure e pedicure com acabamento premium.</p>
+    </div>
+
+    <div class="item">
+        <h3>✨ Beleza</h3>
+        <p>Serviços completos para elevar a autoestima.</p>
+    </div>
+
+</section>
+<main class="container">
+
+<section class="card">
+    <h2>💖 Cadastrar Cliente</h2>
+
+    <p class="descricao">
+        Adicione clientes para manter seu atendimento organizado.
+    </p>
+
+    <div class="formulario">
+        <input type="text" id="nome" placeholder="Nome completo">
+
+        <input type="text" id="telefone" placeholder="Telefone">
+
+        <input type="email" id="email" placeholder="E-mail">
+
+        <button onclick="cadastrarCliente()">
+            Cadastrar Cliente
+        </button>
+    </div>
+</section>
+
+<section class="card">
+
+    <div class="titulo-lista">
+
+        <div>
+            <h2>👑 Clientes Cadastrados</h2>
+
+            <p class="descricao">
+                Lista completa dos clientes registrados.
+            </p>
+        </div>
+
+        <button onclick="carregarClientes()">
+            Atualizar Lista
+        </button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaClientes"></tbody>
+
+    </table>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 Studio Bella Rosa • Gestão de Clientes
+</footer>
+
+<script>
+
+const API = "/api/clientes";
+
+async function carregarClientes() {
+
+    const resposta = await fetch(API);
+    const clientes = await resposta.json();
+
+    const tabela = document.getElementById("listaClientes");
+    tabela.innerHTML = "";
+
+    clientes.forEach(c => {
+
+        const linha = document.createElement("tr");
+
+        linha.innerHTML =
+            "<td>" + c.id + "</td>" +
+            "<td>" + c.nome + "</td>" +
+            "<td>" + c.telefone + "</td>" +
+            "<td>" + c.email + "</td>";
+
+        tabela.appendChild(linha);
+    });
+}
+
+async function cadastrarCliente() {
+
+    const nome = document.getElementById("nome").value;
+    const telefone = document.getElementById("telefone").value;
+    const email = document.getElementById("email").value;
+
+    if(!nome || !telefone || !email){
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    await fetch(API,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            nome,
+            telefone,
+            email
+        })
+    });
+
+    document.getElementById("nome").value = "";
+    document.getElementById("telefone").value = "";
+    document.getElementById("email").value = "";
+
+    carregarClientes();
+
+    alert("Cliente cadastrado com sucesso! 💖");
+}
+
+carregarClientes();
+
+</script>
 
 </body>
 </html>
