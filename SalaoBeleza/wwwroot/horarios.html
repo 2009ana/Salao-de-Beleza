@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Horários Disponíveis</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#fff0f5,#f4eaff,#eef8ff);
+    min-height:100vh;
+    padding:30px;
+    color:#514452;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#a34f7c;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.card{
+    background:rgba(255,255,255,.94);
+    border-radius:22px;
+    padding:30px;
+    margin-bottom:22px;
+    box-shadow:0 8px 25px rgba(160,100,140,.10);
+    border:1px solid #f8e4ef;
+}
+
+h2{
+    color:#a34f7c;
+    margin-bottom:22px;
+    font-size:21px;
+}
+
+.data{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.data label{
+    color:#a34f7c;
+    font-weight:bold;
+}
+
+.data input{
+    width:100%;
+    padding:15px;
+    border:1px solid #ead4e1;
+    border-radius:13px;
+    font-size:16px;
+    outline:none;
+    color:#514452;
+}
+
+.data input:focus{
+    border-color:#c77ba4;
+    box-shadow:0 0 0 3px #fce7f1;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+}
+
+th{
+    background:#c77ba4;
+    color:white;
+}
+
+th,td{
+    padding:17px;
+    text-align:center;
+}
+
+tr{
+    border-bottom:1px solid #f4e8ef;
+}
+
+tr:last-child{
+    border-bottom:none;
+}
+
+tr:hover{
+    background:#fff6fa;
+}
+
+.status-disponivel{
+    color:#398d75;
+    font-weight:bold;
+}
+
+.status-ocupado{
+    color:#d66c7d;
+    font-weight:bold;
+}
+
+.servicos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.servico{
+    border:2px solid #f0dce8;
+    background:#fffafd;
+    border-radius:20px;
+    padding:25px 18px;
+    text-align:center;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.servico:hover{
+    transform:translateY(-4px);
+    border-color:#d99aba;
+    background:#fff4f9;
+}
+
+.servico.selecionado{
+    border-color:#bd76a0;
+    background:#fceaf3;
+    box-shadow:0 5px 16px rgba(189,118,160,.15);
+}
+
+.icone{
+    width:62px;
+    height:62px;
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f9e5ef;
+    border-radius:50%;
+    font-size:29px;
+}
+
+.servico h3{
+    color:#a34f7c;
+    margin-bottom:10px;
+}
+
+.servico p{
+    color:#827783;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.selecao-info{
+    color:#9b6685;
+    font-size:13px;
+    margin-top:18px;
+    text-align:center;
+}
+
+.horarios{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.horario{
+    background:#bd76a0;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    border-radius:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.horario:hover{
+    background:#a34f7c;
+    transform:translateY(-2px);
+}
+
+.sair{
+    display:block;
+    width:180px;
+    margin:30px auto;
+    text-align:center;
+    text-decoration:none;
+    background:#d985a5;
+    color:white;
+    padding:15px;
+    border-radius:14px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.sair:hover{
+    background:#c46d91;
+}
+
+@media(max-width:700px){
+    body{
+        padding:15px;
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    .servicos{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💗 Salão de Beleza</h1>
+
+    <div class="card">
+        <h2>Cabeleireiros Disponíveis</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaFuncionarios"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Escolha a data</h2>
+
+        <div class="data">
+            <label for="data">Data de preferência</label>
+            <input type="date" id="data">
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Escolha seus serviços</h2>
+
+        <div class="servicos">
+
+            <div class="servico"
+                 onclick="selecionarServico(this,'Cabelos')"
+                 role="button" tabindex="0" aria-pressed="false">
+                <div class="icone">💇‍♀️</div>
+                <h3>Cabelos</h3>
+                <p>
+                    Cortes, coloração e tratamentos
+                    para deixar seus cabelos ainda mais bonitos.
+                </p>
+            </div>
+
+            <div class="servico"
+                 onclick="selecionarServico(this,'Beleza')"
+                 role="button" tabindex="0" aria-pressed="false">
+                <div class="icone">✨</div>
+                <h3>Beleza</h3>
+                <p>
+                    Serviços pensados para valorizar
+                    sua beleza e renovar sua autoestima.
+                </p>
+            </div>
+
+            <div class="servico"
+                 onclick="selecionarServico(this,'Cuidados')"
+                 role="button" tabindex="0" aria-pressed="false">
+                <div class="icone">👑</div>
+                <h3>Cuidados</h3>
+                <p>
+                    Momentos de cuidado para você relaxar
+                    e sair ainda mais renovada.
+                </p>
+            </div>
+
+        </div>
+
+        <p class="selecao-info" id="selecaoInfo">
+            Você pode selecionar mais de um serviço.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2> Horários Disponíveis</h2>
+
+        <div class="horarios">
+            <button class="horario" onclick="agendar('08:00')">08:00</button>
+            <button class="horario" onclick="agendar('09:00')">09:00</button>
+            <button class="horario" onclick="agendar('10:00')">10:00</button>
+          
+            <button class="horario" onclick="agendar('13:00')">13:00</button>
+            <button class="horario" onclick="agendar('14:00')">14:00</button>
+            <button class="horario" onclick="agendar('15:00')">15:00</button>
+            <button class="horario" onclick="agendar('16:00')">16:00</button>
+        </div>
+    </div>
+
+    <a href="index.html" class="sair">Voltar</a>
+
+</div>
+
+<script>
+let servicosSelecionados=[];
+
+function selecionarServico(elemento,servico){
+
+    if(servicosSelecionados.includes(servico)){
+        servicosSelecionados=servicosSelecionados.filter(
+            item=>item!==servico
+        );
+
+        elemento.classList.remove("selecionado");
+        elemento.setAttribute("aria-pressed","false");
+
+    }else{
+        servicosSelecionados.push(servico);
+
+        elemento.classList.add("selecionado");
+        elemento.setAttribute("aria-pressed","true");
+    }
+
+    let info=document.getElementById("selecaoInfo");
+
+    if(servicosSelecionados.length===0){
+        info.textContent="Você pode selecionar mais de um serviço.";
+    }else{
+        info.textContent=
+            servicosSelecionados.length+" serviço(s) selecionado(s): "+
+            servicosSelecionados.join(", ");
+    }
+}
+
+function mostrarFuncionarios(){
+
+    let funcionarios=JSON.parse(localStorage.getItem("funcionarios"))||[];
+    let lista=document.getElementById("listaFuncionarios");
+
+    if(funcionarios.length===0){
+        lista.innerHTML=`
+            <tr>
+                <td colspan="2">Nenhum funcionário cadastrado.</td>
+            </tr>`;
+        return;
+    }
+
+    lista.innerHTML=funcionarios.map(f=>`
+        <tr>
+            <td>${f.nome}</td>
+            <td class="${f.status==='Disponível'?'status-disponivel':'status-ocupado'}">
+                ${f.status==='Disponível'?'✅ Disponível':'❌ Ocupado'}
+            </td>
+        </tr>
+    `).join("");
+}
+
+function agendar(horario){
+
+    let data=document.getElementById("data").value;
+
+    if(!data){
+        alert("Escolha uma data antes de selecionar o horário.");
+        return;
+    }
+
+    if(servicosSelecionados.length===0){
+        alert("Escolha pelo menos um serviço.");
+        return;
+    }
+
+    localStorage.setItem("dataSelecionada",data);
+    localStorage.setItem("horarioSelecionado",horario);
+
+    // Salva todos os serviços selecionados.
+    localStorage.setItem(
+        "servicosSelecionados",
+        JSON.stringify(servicosSelecionados)
+    );
+
+    // Mantém compatibilidade com a página de pagamento atual.
+    localStorage.setItem(
+        "servicoSelecionado",
+        servicosSelecionados.join(", ")
+    );
+
+    window.location.href="pagamento.html";
+}
+
+mostrarFuncionarios();
+</script>
+
+</body>
+</html>

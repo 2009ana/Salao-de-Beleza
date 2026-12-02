@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Perfil - SalãoBeleza</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#fff0f8,#f3e4ff,#f8edff);
+    color: #514451;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+header {
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #713b7510;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #76166f;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #713b75;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #bd76a0;
+}
+
+nav .sair {
+    background: #87477e;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+}
+
+nav .sair:hover {
+    background: #713b75;
+}
+
+/* CONTEÚDO */
+main {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
+
+.titulo {
+    margin-bottom: 30px;
+}
+
+.titulo h1 {
+    color: #76166f;
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.titulo p {
+    color: #927f91;
+    font-size: 14px;
+}
+
+/* LAYOUT */
+.perfil {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.cartao,
+.informacoes,
+.agendamentos {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 20px #713b7510;
+    border: 1px solid #f5e7f3;
+}
+
+/* CARTÃO DO CLIENTE */
+.cartao {
+    text-align: center;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg,#f4dafa,#fbeaf5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 46px;
+    border: 4px solid #fff;
+    box-shadow: 0 3px 12px #87477e20;
+}
+
+.cartao h2 {
+    color: #76166f;
+    font-size: 19px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    background: #f8edf7;
+    color: #87477e;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.detalhes {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0e5ef;
+    text-align: left;
+}
+
+.detalhes p {
+    color: #806b7d;
+    font-size: 13px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.detalhes p:last-child {
+    margin-bottom: 0;
+}
+
+/* CONTEÚDO DIREITO */
+.conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.informacoes h2,
+.agendamentos h2 {
+    color: #76166f;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    color: #998599;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* CAMPOS */
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.campo label {
+    color: #806b7d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ead9e9;
+    border-radius: 10px;
+    outline: none;
+    background: #fffafd;
+    color: #514451;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.campo input:focus {
+    border-color: #a34f91;
+    box-shadow: 0 0 0 3px #a34f9115;
+}
+
+/* BOTÕES */
+.acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 13px 21px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.salvar {
+    background: #87477e;
+    color: white;
+}
+
+.salvar:hover {
+    background: #713b75;
+    transform: translateY(-2px);
+}
+
+.cancelar {
+    background: #f5eaf4;
+    color: #713b75;
+}
+
+.cancelar:hover {
+    background: #eedbed;
+}
+
+/* AGENDAMENTOS */
+.agendamentos {
+    min-height: 145px;
+}
+
+.agendamentos h2 {
+    margin-bottom: 10px;
+}
+
+.agendamentos p {
+    color: #998599;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mensagem {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #713b75;
+}
+
+/* RESPONSIVIDADE */
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        margin: 30px auto;
+    }
+
+    .perfil {
+        grid-template-columns: 1fr;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💇‍♀️ SalãoBeleza</div>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="horarios.html">Agendar horário</a>
+        <a href="usuarios.html">Meu perfil</a>
+        <a href="index.html" class="sair" onclick="sair()">Sair</a>
+    </nav>
+</header>
+
+<main>
+
+    <div class="titulo">
+        <h1>Meu perfil</h1>
+        <p>Gerencie suas informações e acompanhe seus agendamentos.</p>
+    </div>
+
+    <div class="perfil">
+
+        <section class="cartao">
+            <div class="avatar">👤</div>
+
+            <h2 id="nomeCartao">Meu perfil</h2>
+            <span class="status">● Cliente cadastrado</span>
+
+            <div class="detalhes">
+                <p>✉️ <span id="emailCartao">E-mail</span></p>
+                <p>📱 <span id="telefoneCartao">Telefone</span></p>
+            </div>
+        </section>
+
+        <div class="conteudo">
+
+            <section class="informacoes">
+                <h2>Informações pessoais</h2>
+                <p class="subtitulo">Mantenha seus dados sempre atualizados.</p>
+
+                <form id="formPerfil">
+
+                    <div class="campos">
+
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                    </div>
+
+                    <div class="acoes">
+                        <button type="submit" class="salvar">
+                            Salvar alterações
+                        </button>
+
+                        <button type="button" class="cancelar"
+                        onclick="carregarPerfil()">
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <p class="mensagem" id="mensagem"></p>
+
+                </form>
+            </section>
+
+            <section class="agendamentos">
+                <h2>Meus agendamentos</h2>
+                <p>Seus horários agendados aparecerão nesta área.</p>
+            </section>
+
+        </div>
+    </div>
+
+</main>
+
+<script>
+let cliente = null;
+
+function carregarPerfil() {
+    const salvo = localStorage.getItem("clienteLogado");
+
+    if (!salvo) {
+        alert("Faça login para acessar seu perfil.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        cliente = JSON.parse(salvo);
+
+        document.getElementById("nome").value = cliente.nome || "";
+        document.getElementById("telefone").value = cliente.telefone || "";
+        document.getElementById("email").value = cliente.email || "";
+
+        document.getElementById("mensagem").textContent = "";
+
+        atualizarCartao();
+
+    } catch {
+        localStorage.removeItem("clienteLogado");
+        window.location.href = "login.html";
+    }
+}
+
+function atualizarCartao() {
+    document.getElementById("nomeCartao").textContent =
+        cliente.nome || "Meu perfil";
+
+    document.getElementById("emailCartao").textContent =
+        cliente.email || "E-mail não informado";
+
+    document.getElementById("telefoneCartao").textContent =
+        cliente.telefone || "Telefone não informado";
+}
+
+document.getElementById("formPerfil").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const dados = {
+        nome: document.getElementById("nome").value.trim(),
+        telefone: document.getElementById("telefone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        senha: ""
+    };
+
+    const mensagem = document.getElementById("mensagem");
+    mensagem.textContent = "Salvando alterações...";
+
+    try {
+        const resposta = await fetch("/api/Clientes/" + cliente.id, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao atualizar.");
+        }
+
+        cliente = {
+            ...cliente,
+            nome: dados.nome,
+            telefone: dados.telefone,
+            email: dados.email
+        };
+
+        localStorage.setItem("clienteLogado", JSON.stringify(cliente));
+
+        mensagem.textContent = "✓ Informações atualizadas com sucesso!";
+
+        atualizarCartao();
+
+    } catch (erro) {
+        mensagem.textContent =
+            "Não foi possível atualizar. Verifique sua conexão.";
+    }
+});
+
+function sair() {
+    localStorage.removeItem("clienteLogado");
+}
+
+carregarPerfil();
+</script>
+
+</body>
+</html>

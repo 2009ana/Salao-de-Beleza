@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro - SalãoBeleza</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff0f8, #f3e4ff, #f8edff);
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 38px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(118, 22, 111, 0.12);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo h1 {
+    color: #76166f;
+    font-size: 29px;
+}
+
+.logo p {
+    color: #92758f;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+h2 {
+    color: #713b75;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.campo {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    color: #684466;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 48px;
+}
+
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #efd3f0;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    background: #fffaff;
+}
+
+input:focus {
+    border-color: #a34f91;
+    box-shadow: 0 0 0 3px rgba(163, 79, 145, 0.10);
+}
+
+.mostrar-senha {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 19px;
+    color: #87477e;
+}
+
+.lembreme {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 0 17px;
+    color: #795b7b;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.lembreme input {
+    accent-color: #87477e;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+button.cadastrar {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #87477e, #713b75);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button.cadastrar:hover {
+    opacity: 0.92;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensagem {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #92758f;
+}
+
+a {
+    color: #87477e;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 28px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <h1>SalãoBeleza</h1>
+        <p>Seu momento de cuidado começa aqui</p>
+    </div>
+
+    <h2>Crie sua conta</h2>
+
+    <form id="formCadastro">
+
+        <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" required placeholder="Digite seu nome">
+        </div>
+
+        <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" required placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" required placeholder="seuemail@email.com">
+        </div>
+
+        <div class="campo">
+            <label for="senha">Senha</label>
+            <div class="campo-senha">
+                <input type="password" id="senha" required minlength="8"
+                       placeholder="Mínimo de 8 caracteres">
+                <button type="button" class="mostrar-senha"
+                        onclick="mostrarSenha('senha', this)"
+                        aria-label="Mostrar senha">👁</button>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="confirmarSenha">Confirmar senha</label>
+            <div class="campo-senha">
+                <input type="password" id="confirmarSenha" required
+                       minlength="8" placeholder="Digite a senha novamente">
+                <button type="button" class="mostrar-senha"
+                        onclick="mostrarSenha('confirmarSenha', this)"
+                        aria-label="Mostrar senha">👁</button>
+            </div>
+        </div>
+
+        <label class="lembreme">
+            <input type="checkbox" id="lembreme">
+            Lembre-me
+        </label>
+
+        <button type="submit" class="cadastrar" id="btnCadastrar">
+            Criar minha conta
+        </button>
+
+        <p class="mensagem" id="mensagem"></p>
+
+    </form>
+
+    <div class="login">
+        Já possui uma conta?
+        <a href="login.html">Entrar</a>
+    </div>
+
+</div>
+
+<script>
+function mostrarSenha(id, botao) {
+    const campo = document.getElementById(id);
+
+    if (campo.type === "password") {
+        campo.type = "text";
+        botao.textContent = "🙈";
+        botao.setAttribute("aria-label", "Esconder senha");
+    } else {
+        campo.type = "password";
+        botao.textContent = "👁";
+        botao.setAttribute("aria-label", "Mostrar senha");
+    }
+}
+
+document.getElementById("formCadastro").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const telefone = document.getElementById("telefone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+    const confirmarSenha = document.getElementById("confirmarSenha").value;
+    const mensagem = document.getElementById("mensagem");
+    const botao = document.getElementById("btnCadastrar");
+
+    if (senha !== confirmarSenha) {
+        mensagem.style.color = "#c0392b";
+        mensagem.textContent = "As senhas não são iguais.";
+        return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = "Cadastrando...";
+    mensagem.textContent = "";
+
+    try {
+        const resposta = await fetch("/api/Clientes", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nome: nome,
+                telefone: telefone,
+                email: email,
+                senha: senha
+            })
+        });
+
+        if (!resposta.ok) {
+            const erro = await resposta.text();
+            throw new Error(erro || "Não foi possível realizar o cadastro.");
+        }
+
+        mensagem.style.color = "#26834a";
+        mensagem.textContent = "Conta criada com sucesso! Redirecionando...";
+
+        document.getElementById("formCadastro").reset();
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1500);
+
+    } catch (erro) {
+        mensagem.style.color = "#c0392b";
+        mensagem.textContent = erro.message;
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Criar minha conta";
+    }
+});
+</script>
+
+</body>
+</html>

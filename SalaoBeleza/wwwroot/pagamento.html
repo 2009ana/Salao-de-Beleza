@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmar Agendamento</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#fff0f8,#f3e4ff,#f8edff);
+    padding:30px 15px;
+    color:#63365f;
+}
+
+.container{
+    max-width:550px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:22px;
+    box-shadow:0 8px 25px rgba(113,59,117,.12);
+    border:1px solid #efd3f0;
+}
+
+h1{
+    text-align:center;
+    color:#76166f;
+    font-size:26px;
+    margin-bottom:8px;
+}
+
+.subtitulo{
+    text-align:center;
+    color:#98758f;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+input[type="text"],
+input[type="email"]{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border:1px solid #e5c9e4;
+    border-radius:11px;
+    outline:none;
+    font-size:15px;
+    background:#fffafd;
+}
+
+input:focus{
+    border-color:#a34f91;
+    box-shadow:0 0 0 3px rgba(163,79,145,.12);
+}
+
+.secao{
+    margin:22px 0;
+}
+
+.secao h2{
+    font-size:16px;
+    color:#76166f;
+    margin-bottom:12px;
+}
+
+.pagamentos label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#fbf1fa;
+    padding:14px;
+    margin:8px 0;
+    border-radius:11px;
+    cursor:pointer;
+    border:1px solid transparent;
+}
+
+.pagamentos label:hover{
+    background:#f4dafa;
+    border-color:#d9a9d2;
+}
+
+.pagamentos input{
+    accent-color:#873c7d;
+}
+
+.resumo{
+    background:#fbf5fb;
+    border:1px dashed #d7a9d0;
+    border-radius:16px;
+    padding:20px;
+    margin:20px 0;
+}
+
+.resumo h2{
+    text-align:center;
+    color:#76166f;
+    margin-bottom:18px;
+}
+
+.linha{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:10px 0;
+    border-bottom:1px dashed #e6d2e5;
+    font-size:14px;
+}
+
+.linha:last-child{
+    border-bottom:none;
+}
+
+.linha strong{
+    color:#76166f;
+    text-align:right;
+}
+
+.servicos-lista{
+    color:#63365f;
+    text-align:right;
+}
+
+button,.voltar{
+    display:block;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:bold;
+    text-align:center;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.confirmar{
+    background:linear-gradient(135deg,#87477e,#713b75);
+    color:white;
+    margin-top:18px;
+}
+
+.confirmar:hover{
+    background:#592c61;
+    transform:translateY(-2px);
+}
+
+.voltar{
+    background:#f4e5f2;
+    color:#76166f;
+    margin-top:10px;
+}
+
+.voltar:hover{
+    background:#ead2e9;
+}
+
+#sucesso{
+    display:none;
+}
+
+.icone-sucesso{
+    width:65px;
+    height:65px;
+    background:#e6f6ed;
+    color:#398d68;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin:0 auto 15px;
+}
+
+.notinha{
+    background:#fffafd;
+    border:1px dashed #d7a9d0;
+    padding:22px;
+    border-radius:14px;
+    margin-top:20px;
+}
+
+.notinha h2{
+    color:#76166f;
+    text-align:center;
+    margin-bottom:5px;
+}
+
+.notinha .sub{
+    text-align:center;
+    color:#98758f;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.rodape{
+    text-align:center;
+    color:#98758f;
+    font-size:13px;
+    margin-top:20px;
+}
+
+@media(max-width:500px){
+    .container{
+        padding:22px 18px;
+    }
+
+    h1{
+        font-size:23px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="formulario">
+
+    <h1>Finalizar Agendamento</h1>
+    <p class="subtitulo">Confira seus dados antes de confirmar.</p>
+
+    <div class="secao">
+        <h2>Seus dados</h2>
+
+        <input type="text" id="nome" placeholder="Nome completo">
+
+        <input type="text" id="telefone"
+               placeholder="Telefone (63) 99999-9999"
+               maxlength="15">
+    </div>
+
+    <div class="resumo">
+
+        <h2>Resumo do agendamento</h2>
+
+        <div class="linha">
+            <span>Serviços</span>
+            <strong class="servicos-lista" id="servicos"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Profissional</span>
+            <strong id="profissional"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Data</span>
+            <strong id="dataEscolhida"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Horário</span>
+            <strong id="horarioEscolhido"></strong>
+        </div>
+
+    </div>
+
+    <div class="secao pagamentos">
+
+        <h2>Forma de pagamento</h2>
+
+        <label>
+            <input type="radio" name="pagamento" value="Pix">
+            Pix
+        </label>
+
+        <label>
+            <input type="radio" name="pagamento" value="Cartão de crédito">
+            Cartão de crédito
+        </label>
+
+        <label>
+            <input type="radio" name="pagamento" value="Cartão de débito">
+            Cartão de débito
+        </label>
+
+        <label>
+            <input type="radio" name="pagamento" value="Dinheiro">
+            Dinheiro
+        </label>
+
+    </div>
+
+    <button class="confirmar" onclick="confirmarAgendamento()">
+        Confirmar Agendamento
+    </button>
+
+    <a href="horarios.html" class="voltar">
+        Voltar aos horários
+    </a>
+
+</div>
+
+<div class="container" id="sucesso">
+
+    <div class="icone-sucesso">✓</div>
+
+    <h1>Agendamento confirmado!</h1>
+
+    <p class="subtitulo">
+        Seu horário foi registrado. Confira seu comprovante.
+    </p>
+
+    <div class="notinha">
+
+        <h2>SALÃO DE BELEZA</h2>
+        <p class="sub">COMPROVANTE DE AGENDAMENTO</p>
+
+        <div class="linha">
+            <span>Cliente</span>
+            <strong id="notaNome"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Telefone</span>
+            <strong id="notaTelefone"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Serviços</span>
+            <strong id="notaServicos"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Profissional</span>
+            <strong id="notaProfissional"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Data</span>
+            <strong id="notaData"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Horário</span>
+            <strong id="notaHorario"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Pagamento</span>
+            <strong id="notaPagamento"></strong>
+        </div>
+
+        <p class="rodape">
+            Obrigada pela preferência! 💜
+        </p>
+
+    </div>
+
+    <button class="confirmar" onclick="window.print()">
+        Imprimir comprovante
+    </button>
+
+    <a href="index.html" class="voltar">
+        Voltar ao início
+    </a>
+
+</div>
+
+<script>
+
+let data = localStorage.getItem("dataSelecionada");
+let horario = localStorage.getItem("horarioSelecionado");
+
+let servicos =
+    JSON.parse(localStorage.getItem("servicosSelecionados")) || [];
+
+let profissional =
+    localStorage.getItem("funcionarioSelecionado") ||
+    localStorage.getItem("profissionalSelecionado") ||
+    "Não selecionado";
+
+function formatarData(valor){
+
+    if(!valor) return "Não informada";
+
+    let partes = valor.split("-");
+
+    return partes.length === 3
+        ? partes[2] + "/" + partes[1] + "/" + partes[0]
+        : valor;
+}
+
+function preencherResumo(){
+
+    document.getElementById("servicos").textContent =
+        servicos.length ? servicos.join(", ") : "Não informados";
+
+    document.getElementById("profissional").textContent =
+        profissional;
+
+    document.getElementById("dataEscolhida").textContent =
+        formatarData(data);
+
+    document.getElementById("horarioEscolhido").textContent =
+        horario || "Não informado";
+}
+
+document.getElementById("telefone").addEventListener("input",function(){
+
+    let numero = this.value.replace(/\D/g,"").slice(0,11);
+
+    if(numero.length > 10){
+        numero = numero.replace(
+            /^(\d{2})(\d{5})(\d{4})$/,
+            "($1) $2-$3"
+        );
+    }else if(numero.length > 6){
+        numero = numero.replace(
+            /^(\d{2})(\d{4})(\d{0,4})$/,
+            "($1) $2-$3"
+        );
+    }else if(numero.length > 2){
+        numero = numero.replace(
+            /^(\d{2})(\d{0,5})$/,
+            "($1) $2"
+        );
+    }
+
+    this.value = numero;
+});
+
+function confirmarAgendamento(){
+
+    let nome = document.getElementById("nome").value.trim();
+    let telefone = document.getElementById("telefone").value.trim();
+
+    let pagamento = document.querySelector(
+        'input[name="pagamento"]:checked'
+    );
+
+    if(!nome || !telefone){
+        alert("Preencha seu nome e telefone!");
+        return;
+    }
+
+    if(!data || !horario || servicos.length === 0){
+        alert("Existem informações faltando no agendamento. Volte e confira.");
+        return;
+    }
+
+    if(!pagamento){
+        alert("Escolha uma forma de pagamento!");
+        return;
+    }
+
+    let agendamentos = JSON.parse(
+        localStorage.getItem("agendamentos")
+    ) || [];
+
+    let novoAgendamento = {
+
+        nome: nome,
+        telefone: telefone,
+        data: data,
+        horario: horario,
+        servicos: servicos,
+        servico: servicos.join(", "),
+        funcionario: profissional,
+        pagamento: pagamento.value
+
+    };
+
+    agendamentos.push(novoAgendamento);
+
+    localStorage.setItem(
+        "agendamentos",
+        JSON.stringify(agendamentos)
+    );
+
+    document.getElementById("notaNome").textContent = nome;
+    document.getElementById("notaTelefone").textContent = telefone;
+    document.getElementById("notaServicos").textContent = servicos.join(", ");
+    document.getElementById("notaProfissional").textContent = profissional;
+    document.getElementById("notaData").textContent = formatarData(data);
+    document.getElementById("notaHorario").textContent = horario;
+    document.getElementById("notaPagamento").textContent = pagamento.value;
+
+    document.getElementById("formulario").style.display = "none";
+    document.getElementById("sucesso").style.display = "block";
+
+}
+
+preencherResumo();
+
+</script>
+
+</body>
+</html>

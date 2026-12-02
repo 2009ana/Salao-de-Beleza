@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamentos | Administração</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff0f8, #f3e4ff, #f8edff);
+    color: #54204f;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+.header {
+    background: linear-gradient(135deg, #87477e, #713b75);
+    color: white;
+    padding: 30px 25px;
+}
+
+.header-content {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+}
+
+.header p {
+    margin-top: 9px;
+    color: #f4d9f0;
+    font-size: 15px;
+}
+
+.voltar {
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border: 1px solid #d9a9d3;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.voltar:hover {
+    background: #d58ac8;
+}
+
+/* CONTEÚDO */
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* NOVO AGENDAMENTO */
+
+.novo-agendamento {
+    background: #ffffffd9;
+    border: 1px solid #efd3f0;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 6px 15px #9c5b9b18;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.novo-agendamento h2 {
+    color: #76166f;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.novo-agendamento p {
+    color: #795b7b;
+    font-size: 14px;
+}
+
+.novo-agendamento button {
+    background: #a33c91;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.novo-agendamento button:hover {
+    background: #80366f;
+    transform: translateY(-2px);
+}
+
+/* RESUMO */
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card-resumo {
+    background: #ffffffd9;
+    padding: 23px;
+    border: 1px solid #efd3f0;
+    border-radius: 22px;
+    box-shadow: 0 6px 15px #9c5b9b18;
+}
+
+.card-resumo span {
+    color: #795b7b;
+    font-size: 14px;
+}
+
+.card-resumo strong {
+    display: block;
+    color: #912b83;
+    font-size: 36px;
+    margin-top: 9px;
+}
+
+/* LISTA */
+
+.titulo {
+    color: #76166f;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.agendamento {
+    background: #ffffffed;
+    border: 1px solid #efd3f0;
+    border-left: 6px solid #a34f91;
+    border-radius: 22px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 15px #9c5b9b18;
+    transition: .3s;
+}
+
+.agendamento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px #9c5b9b25;
+}
+
+.topo-agendamento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.numero {
+    background: #f4dafa;
+    color: #76166f;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.data-horario {
+    color: #912b83;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* INFORMAÇÕES */
+
+.informacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.informacao {
+    background: #fbedf8;
+    padding: 16px;
+    border-radius: 15px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.informacao span {
+    display: block;
+    font-size: 12px;
+    color: #856b85;
+    margin-bottom: 7px;
+}
+
+.informacao strong {
+    font-size: 15px;
+    color: #402440;
+}
+
+/* PAGAMENTO */
+
+.pagamento {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 15px;
+    background: #f4dafa;
+    color: #76166f;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* BOTÕES */
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn-editar,
+.btn-excluir,
+.salvar,
+.cancelar {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-editar,
+.salvar {
+    background: #a33c91;
+    color: white;
+}
+
+.btn-editar:hover,
+.salvar:hover {
+    background: #80366f;
+}
+
+.btn-excluir {
+    background: #f8dfe5;
+    color: #a52a4b;
+}
+
+.btn-excluir:hover {
+    background: #f2cbd5;
+}
+
+.cancelar {
+    background: #eee2f0;
+    color: #70436f;
+}
+
+/* EDIÇÃO */
+
+.edicao {
+    display: none;
+    margin-top: 20px;
+    padding: 22px;
+    background: #fbedf8;
+    border: 1px solid #efd3f0;
+    border-radius: 17px;
+}
+
+.edicao h3 {
+    color: #76166f;
+    margin-bottom: 18px;
+}
+
+.edicao label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #70436f;
+}
+
+.edicao input,
+.edicao select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 1px solid #e3c5e2;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.edicao input:focus,
+.edicao select:focus {
+    border-color: #a34f91;
+    box-shadow: 0 0 0 3px #a34f9118;
+}
+
+/* VAZIO */
+
+.vazio {
+    background: #ffffffd9;
+    padding: 50px 20px;
+    border-radius: 22px;
+    text-align: center;
+    border: 1px solid #efd3f0;
+    box-shadow: 0 6px 15px #9c5b9b18;
+}
+
+.vazio .icone {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.vazio h3 {
+    color: #76166f;
+    margin-bottom: 9px;
+}
+
+.vazio p {
+    color: #795b7b;
+    font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 750px) {
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .informacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .novo-agendamento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .novo-agendamento button {
+        width: 100%;
+    }
+
+    .topo-agendamento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .agendamento {
+        padding: 18px;
+    }
+
+    .acoes {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <div>
+            <h1>Agendamentos ♡</h1>
+            <p>Consulte e gerencie os agendamentos realizados pelos clientes.</p>
+        </div>
+
+        <a href="admin.html" class="voltar">← Voltar ao painel</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- NOVO AGENDAMENTO NO TOPO -->
+
+    <section class="novo-agendamento">
+        <div>
+            <h2>+ Novo agendamento</h2>
+            <p>Deseja adicionar um novo atendimento ao salão?</p>
+        </div>
+
+        <button onclick="location.href='horarios.html'">
+            Realizar agendamento →
+        </button>
+    </section>
+
+    <!-- RESUMO -->
+
+    <section class="resumo">
+
+        <div class="card-resumo">
+            <span>Total de agendamentos</span>
+            <strong id="total">0</strong>
+        </div>
+
+        <div class="card-resumo">
+            <span>Agendamentos de hoje</span>
+            <strong id="proximos">0</strong>
+        </div>
+
+    </section>
+
+    <!-- LISTA -->
+
+    <h2 class="titulo">Agendamentos realizados</h2>
+
+    <div id="lista"></div>
+
+</main>
+
+<script>
+
+let agendamentos =
+    JSON.parse(localStorage.getItem("agendamentos")) || [];
+
+// ELEMENTOS
+
+const lista = document.getElementById("lista");
+const total = document.getElementById("total");
+const proximos = document.getElementById("proximos");
+
+// EVITAR INTERPRETAÇÃO DE HTML NOS DADOS
+
+function escapar(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caractere]);
+}
+
+// MOSTRAR AGENDAMENTOS
+
+function mostrar() {
+
+    lista.innerHTML = "";
+
+    total.innerText = agendamentos.length;
+
+    let hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    proximos.innerText = agendamentos.filter(a =>
+        a.data && new Date(a.data + "T00:00:00") >= hoje
+    ).length;
+
+    if (!agendamentos.length) {
+
+        lista.innerHTML = `
+            <div class="vazio">
+                <div class="icone">♡</div>
+                <h3>Nenhum agendamento encontrado</h3>
+                <p>Os agendamentos realizados pelos clientes aparecerão aqui.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    agendamentos.forEach((a, i) => {
+
+        let data = a.data
+            ? a.data.split("-").reverse().join("/")
+            : "Não informada";
+
+        let nome = escapar(a.nome);
+        let telefone = escapar(a.telefone);
+        let pagamento = escapar(a.pagamento);
+        let horario = escapar(a.horario || "Não informado");
+
+        lista.innerHTML += `
+            <div class="agendamento">
+
+                <div class="topo-agendamento">
+                    <span class="numero">
+                        Agendamento #${i + 1}
+                    </span>
+
+                    <span class="data-horario">
+                        ${data} • ${horario}
+                    </span>
+                </div>
+
+                <div class="informacoes">
+
+                    <div class="informacao">
+                        <span>Cliente</span>
+                        <strong>${nome}</strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>Telefone</span>
+                        <strong>${telefone}</strong>
+                    </div>
+
+                    <div class="informacao">
+                        <span>Data</span>
+                        <strong>${data}</strong>
+                    </div>
+
+                </div>
+
+                <div class="pagamento">
+                    ${pagamento || "Pagamento não informado"}
+                </div>
+
+                <div class="acoes">
+
+                    <button class="btn-editar" onclick="editar(${i})">
+                        Editar
+                    </button>
+
+                    <button class="btn-excluir" onclick="excluir(${i})">
+                        Excluir
+                    </button>
+
+                </div>
+
+                <div class="edicao" id="edicao-${i}">
+
+                    <h3>Editar agendamento</h3>
+
+                    <label>Nome do cliente</label>
+                    <input id="nome-${i}" value="${nome}">
+
+                    <label>Telefone</label>
+                    <input id="telefone-${i}" value="${telefone}">
+
+                    <label>Data</label>
+                    <input type="date" id="data-${i}" value="${escapar(a.data)}">
+
+                    <label>Horário</label>
+                    <input type="time" id="horario-${i}" value="${escapar(a.horario)}">
+
+                    <label>Forma de pagamento</label>
+
+                    <select id="pagamento-${i}">
+                        <option value="Pix">Pix</option>
+                        <option value="Cartão de crédito">Cartão de crédito</option>
+                        <option value="Cartão de débito">Cartão de débito</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+
+                    <br><br>
+
+                    <button class="salvar" onclick="salvar(${i})">
+                        Salvar alterações
+                    </button>
+
+                    <button class="cancelar" onclick="cancelar(${i})">
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        document.getElementById(`pagamento-${i}`).value =
+            a.pagamento || "Pix";
+
+    });
+}
+
+// EDITAR
+
+function editar(i) {
+    document.getElementById(`edicao-${i}`).style.display = "block";
+}
+
+// CANCELAR
+
+function cancelar(i) {
+    document.getElementById(`edicao-${i}`).style.display = "none";
+}
+
+// SALVAR
+
+function salvar(i) {
+
+    let campos = [
+        "nome",
+        "telefone",
+        "data",
+        "horario",
+        "pagamento"
+    ];
+
+    let valores = campos.map(c =>
+        document.getElementById(`${c}-${i}`).value.trim()
+    );
+
+    if (valores.some(v => v === "")) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    [
+        agendamentos[i].nome,
+        agendamentos[i].telefone,
+        agendamentos[i].data,
+        agendamentos[i].horario,
+        agendamentos[i].pagamento
+    ] = valores;
+
+    localStorage.setItem(
+        "agendamentos",
+        JSON.stringify(agendamentos)
+    );
+
+    mostrar();
+
+    alert("Agendamento atualizado com sucesso!");
+}
+
+// EXCLUIR
+
+function excluir(i) {
+
+    if (!confirm("Tem certeza que deseja excluir este agendamento?")) {
+        return;
+    }
+
+    agendamentos.splice(i, 1);
+
+    localStorage.setItem(
+        "agendamentos",
+        JSON.stringify(agendamentos)
+    );
+
+    mostrar();
+
+    alert("Agendamento excluído com sucesso!");
+}
+
+// INICIALIZAÇÃO
+
+mostrar();
+
+</script>
+
+</body>
+</html>

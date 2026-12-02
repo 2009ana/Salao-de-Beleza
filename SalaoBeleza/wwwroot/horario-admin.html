@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horários | Administração</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff0f8, #f3e4ff, #f8edff);
+    color: #54204f;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 230px;
+    background: linear-gradient(180deg, #87477e, #713b75);
+    color: white;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.logo .icone {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.logo h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.logo p {
+    margin-top: 8px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #f4d9f0;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 16px 14px;
+    border-radius: 18px;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background: #d58ac8;
+    transform: translateX(4px);
+}
+
+.sair {
+    margin-top: auto;
+    text-align: center;
+    padding: 15px;
+    border: 1px solid #d9a9d3;
+    border-radius: 18px;
+    color: white;
+    text-decoration: none;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.topo h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #64145e;
+}
+
+.topo p {
+    margin-top: 9px;
+    color: #795b7b;
+}
+
+.data-box {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #9b5a9b20;
+}
+
+.data-box label {
+    display: block;
+    font-size: 12px;
+    color: #795b7b;
+    margin-bottom: 7px;
+}
+
+.data-box input {
+    border: none;
+    outline: none;
+    color: #76166f;
+    font-size: 15px;
+    font-weight: bold;
+    background: transparent;
+}
+
+/* RESUMO */
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.card-resumo {
+    background: #ffffffd9;
+    border: 1px solid #efd3f0;
+    border-radius: 22px;
+    padding: 23px;
+    box-shadow: 0 6px 15px #9c5b9b18;
+}
+
+.card-resumo span {
+    color: #795b7b;
+    font-size: 14px;
+}
+
+.card-resumo strong {
+    display: block;
+    font-size: 35px;
+    color: #912b83;
+    margin-top: 9px;
+}
+
+/* LEGENDA */
+
+.legenda {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.legenda span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #795b7b;
+    font-size: 13px;
+}
+
+.bolinha {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.bolinha.disponivel {
+    background: #48a77b;
+}
+
+.bolinha.agendado {
+    background: #d99b45;
+}
+
+.bolinha.bloqueado {
+    background: #c65b78;
+}
+
+/* PAINEL */
+
+.painel {
+    background: #ffffffd9;
+    border: 1px solid #efd3f0;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 6px 15px #9c5b9b18;
+}
+
+.titulo-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.titulo-secao h2 {
+    color: #76166f;
+    font-size: 22px;
+}
+
+.titulo-secao p {
+    color: #856b85;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* LISTA DE HORÁRIOS */
+
+.lista-horarios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.horario-card {
+    background: #fffaff;
+    border: 1px solid #efd3f0;
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: .3s;
+}
+
+.horario-card:hover {
+    transform: translateY(-2px);
+}
+
+.horario-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.horario-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: #f4dafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.horario-info h3 {
+    color: #64145e;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.horario-info p {
+    color: #856b85;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.horario-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+}
+
+.status {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status.disponivel {
+    background: #d9f0df;
+    color: #17634e;
+}
+
+.status.agendado {
+    background: #ffebd1;
+    color: #a45b12;
+}
+
+.status.bloqueado {
+    background: #f8dfe5;
+    color: #a52a4b;
+}
+
+.botao {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.botao-bloquear {
+    background: #f8dfe5;
+    color: #a52a4b;
+}
+
+.botao-bloquear:hover {
+    background: #f2cbd5;
+}
+
+.botao-liberar {
+    background: #d9f0df;
+    color: #17634e;
+}
+
+.botao-liberar:hover {
+    background: #c5e7d1;
+}
+
+/* VAZIO */
+
+.vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 15px;
+    color: #856b85;
+}
+
+.vazio .icone {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 1000px) {
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .logo .icone {
+        font-size: 35px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .sidebar .sair {
+        display: none;
+    }
+
+    .conteudo {
+        padding: 20px;
+    }
+
+    .topo h1 {
+        font-size: 29px;
+    }
+
+    .lista-horarios {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 420px) {
+    .horario-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .horario-acoes {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="icone">♕</div>
+            <h2>Salão de Beleza</h2>
+            <p>Painel Administrativo</p>
+        </div>
+
+        <nav class="menu">
+            <a href="admin.html">⌂ &nbsp; Início</a>
+            <a href="listagem.html">▦ &nbsp; Agendamentos</a>
+            <a href="horarios-admin.html" class="ativo">◷ &nbsp; Horários</a>
+            <a href="funcionarios.html">♟ &nbsp; Funcionários</a>
+        </nav>
+
+        <a href="index.html" class="sair">⇥ &nbsp; Sair</a>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="topo">
+            <div>
+                <h1>Horários ♡</h1>
+                <p>Visualize e gerencie a disponibilidade do salão.</p>
+            </div>
+
+            <div class="data-box">
+                <label for="dataSelecionada">Selecionar data</label>
+                <input type="date" id="dataSelecionada">
+            </div>
+        </header>
+
+        <!-- RESUMO -->
+
+        <section class="resumo">
+
+            <div class="card-resumo">
+                <span>Disponíveis</span>
+                <strong id="totalDisponiveis">0</strong>
+            </div>
+
+            <div class="card-resumo">
+                <span>Agendados</span>
+                <strong id="totalAgendados">0</strong>
+            </div>
+
+            <div class="card-resumo">
+                <span>Bloqueados</span>
+                <strong id="totalBloqueados">0</strong>
+            </div>
+
+        </section>
+
+        <!-- LEGENDA -->
+
+        <div class="legenda">
+            <span><i class="bolinha disponivel"></i> Disponível</span>
+            <span><i class="bolinha agendado"></i> Agendado</span>
+            <span><i class="bolinha bloqueado"></i> Bloqueado</span>
+        </div>
+
+        <!-- HORÁRIOS -->
+
+        <section class="painel">
+
+            <div class="titulo-secao">
+                <div>
+                    <h2>Agenda do dia</h2>
+                    <p id="textoData">Horários disponíveis para a data selecionada.</p>
+                </div>
+            </div>
+
+            <div class="lista-horarios" id="listaHorarios"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+// HORÁRIOS DE FUNCIONAMENTO
+
+const horarios = [
+    "08:00",
+    "09:00",
+    "10:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00"
+];
+
+// ELEMENTOS
+
+const campoData = document.getElementById("dataSelecionada");
+const lista = document.getElementById("listaHorarios");
+
+// DATA LOCAL
+
+function dataLocal() {
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
+}
+
+// NORMALIZAR DATA DOS AGENDAMENTOS
+
+function normalizarData(data) {
+
+    if (!data) return "";
+
+    const texto = String(data);
+
+    if (texto.includes("/")) {
+        const partes = texto.split("/");
+        return `${partes[2]}-${partes[1].padStart(2, "0")}-${partes[0].padStart(2, "0")}`;
+    }
+
+    return texto.split("T")[0];
+}
+
+// CARREGAR DADOS
+
+function carregarDados() {
+
+    return {
+        agendamentos: JSON.parse(
+            localStorage.getItem("agendamentos")
+        ) || [],
+
+        bloqueados: JSON.parse(
+            localStorage.getItem("horariosBloqueados")
+        ) || {}
+    };
+}
+
+// SALVAR BLOQUEIOS
+
+function salvarBloqueios(bloqueados) {
+
+    localStorage.setItem(
+        "horariosBloqueados",
+        JSON.stringify(bloqueados)
+    );
+}
+
+// MOSTRAR AGENDA
+
+function mostrarHorarios() {
+
+    const data = campoData.value;
+
+    if (!data) return;
+
+    const dados = carregarDados();
+
+    const agendamentosDoDia = dados.agendamentos.filter(a =>
+        normalizarData(a.data) === data
+    );
+
+    const bloqueadosDoDia = dados.bloqueados[data] || [];
+
+    let disponiveis = 0;
+    let agendados = 0;
+    let bloqueados = 0;
+
+    const dataFormatada = data.split("-").reverse().join("/");
+
+    document.getElementById("textoData").textContent =
+        `Visualizando os horários de ${dataFormatada}.`;
+
+    lista.innerHTML = "";
+
+    horarios.forEach(horario => {
+
+        const agendamento = agendamentosDoDia.find(a =>
+            String(a.horario || a.hora || "").trim() === horario
+        );
+
+        const estaBloqueado = bloqueadosDoDia.includes(horario);
+
+        let status = "disponivel";
+        let textoStatus = "Disponível";
+        let descricao = "Horário livre para novos agendamentos.";
+
+        if (agendamento) {
+
+            status = "agendado";
+            textoStatus = "Agendado";
+
+            descricao =
+                `Cliente: ${agendamento.nome || agendamento.cliente || "Não informado"}`;
+
+            agendados++;
+
+        } else if (estaBloqueado) {
+
+            status = "bloqueado";
+            textoStatus = "Bloqueado";
+            descricao = "Este horário não está disponível.";
+
+            bloqueados++;
+
+        } else {
+
+            disponiveis++;
+        }
+
+        const card = document.createElement("div");
+        card.className = "horario-card";
+
+        const info = document.createElement("div");
+        info.className = "horario-info";
+
+        const icone = document.createElement("div");
+        icone.className = "horario-icone";
+        icone.textContent = "◷";
+
+        const detalhes = document.createElement("div");
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = horario;
+
+        const descricaoTexto = document.createElement("p");
+        descricaoTexto.textContent = descricao;
+
+        detalhes.appendChild(titulo);
+        detalhes.appendChild(descricaoTexto);
+
+        if (agendamento) {
+
+            const profissional = document.createElement("p");
+
+            profissional.textContent =
+                "Profissional: " +
+                (agendamento.funcionario ||
+                agendamento.funcionarioNome ||
+                "Não informado");
+
+            detalhes.appendChild(profissional);
+        }
+
+        info.appendChild(icone);
+        info.appendChild(detalhes);
+
+        const acoes = document.createElement("div");
+        acoes.className = "horario-acoes";
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = `status ${status}`;
+        etiqueta.textContent = textoStatus;
+
+        acoes.appendChild(etiqueta);
+
+        if (!agendamento && !estaBloqueado) {
+
+            const botao = document.createElement("button");
+            botao.className = "botao botao-bloquear";
+            botao.textContent = "Bloquear";
+
+            botao.onclick = () => bloquearHorario(horario);
+
+            acoes.appendChild(botao);
+
+        } else if (!agendamento && estaBloqueado) {
+
+            const botao = document.createElement("button");
+            botao.className = "botao botao-liberar";
+            botao.textContent = "Liberar";
+
+            botao.onclick = () => liberarHorario(horario);
+
+            acoes.appendChild(botao);
+        }
+
+        card.appendChild(info);
+        card.appendChild(acoes);
+
+        lista.appendChild(card);
+    });
+
+    document.getElementById("totalDisponiveis").textContent =
+        disponiveis;
+
+    document.getElementById("totalAgendados").textContent =
+        agendados;
+
+    document.getElementById("totalBloqueados").textContent =
+        bloqueados;
+}
+
+// BLOQUEAR HORÁRIO
+
+function bloquearHorario(horario) {
+
+    if (!confirm(`Deseja bloquear o horário das ${horario}?`)) {
+        return;
+    }
+
+    const dados = carregarDados();
+    const data = campoData.value;
+
+    const jaAgendado = dados.agendamentos.some(a =>
+        normalizarData(a.data) === data &&
+        String(a.horario || a.hora || "").trim() === horario
+    );
+
+    if (jaAgendado) {
+        alert("Esse horário já possui um agendamento.");
+        return;
+    }
+
+    if (!dados.bloqueados[data]) {
+        dados.bloqueados[data] = [];
+    }
+
+    if (!dados.bloqueados[data].includes(horario)) {
+        dados.bloqueados[data].push(horario);
+    }
+
+    salvarBloqueios(dados.bloqueados);
+    mostrarHorarios();
+}
+
+// LIBERAR HORÁRIO
+
+function liberarHorario(horario) {
+
+    if (!confirm(`Deseja liberar o horário das ${horario}?`)) {
+        return;
+    }
+
+    const dados = carregarDados();
+    const data = campoData.value;
+
+    dados.bloqueados[data] =
+        (dados.bloqueados[data] || []).filter(h => h !== horario);
+
+    salvarBloqueios(dados.bloqueados);
+    mostrarHorarios();
+}
+
+// EVENTOS
+
+campoData.addEventListener("change", mostrarHorarios);
+
+// INICIALIZAÇÃO
+
+campoData.value = dataLocal();
+
+mostrarHorarios();
+
+</script>
+
+</body>
+</html>

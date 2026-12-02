@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funcionários</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#fff0f5,#f4eaff,#eef8ff);
+    min-height:100vh;
+    padding:30px;
+    color:#514452;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#a34f7c;
+    margin-bottom:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.95);
+    border:1px solid #f8e4ef;
+    border-radius:22px;
+    padding:30px;
+    margin-bottom:22px;
+    box-shadow:0 8px 22px rgba(160,100,140,.10);
+}
+
+h2{
+    color:#a34f7c;
+    margin-bottom:22px;
+}
+
+.formulario{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.formulario input,
+.formulario select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ead4e1;
+    border-radius:12px;
+    font-size:14px;
+    outline:none;
+    color:#514452;
+    background:#fffafd;
+}
+
+.formulario input:focus,
+.formulario select:focus{
+    border-color:#c77ba4;
+    box-shadow:0 0 0 3px #fce7f1;
+}
+
+.grupo-servicos{
+    grid-column:1/-1;
+    background:#fff7fb;
+    border:1px solid #f2dce8;
+    padding:20px;
+    border-radius:16px;
+}
+
+.grupo-servicos h3{
+    color:#a34f7c;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.grupo-servicos p{
+    color:#827783;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.opcoes-servicos{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.opcao{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:white;
+    border:1px solid #ead4e1;
+    border-radius:12px;
+    padding:12px 15px;
+    cursor:pointer;
+    color:#75566b;
+    font-size:14px;
+}
+
+.opcao:has(input:checked){
+    background:#fceaf3;
+    border-color:#bd76a0;
+    color:#a34f7c;
+}
+
+.opcao input{
+    width:auto;
+    accent-color:#bd76a0;
+}
+
+.formulario button{
+    grid-column:1/-1;
+    padding:15px;
+    background:#bd76a0;
+    color:white;
+    border:none;
+    border-radius:13px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+    transition:.2s;
+}
+
+.formulario button:hover{
+    background:#a34f7c;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#c77ba4;
+    color:white;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #f4e8ef;
+}
+
+tr:last-child td{
+    border-bottom:none;
+}
+
+tr:hover{
+    background:#fff6fa;
+}
+
+.status-disponivel{
+    color:#398d75;
+    font-weight:bold;
+}
+
+.status-ocupado{
+    color:#d66c7d;
+    font-weight:bold;
+}
+
+.servicos-lista{
+    color:#82647a;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.acoes{
+    white-space:nowrap;
+}
+
+.acoes button{
+    border:none;
+    padding:9px 12px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:2px;
+}
+
+.editar{
+    background:#fceaf3;
+    color:#a34f7c;
+}
+
+.excluir{
+    background:#f9e2e8;
+    color:#c45d78;
+}
+
+.editar:hover{
+    background:#f5d5e5;
+}
+
+.excluir:hover{
+    background:#f2cbd5;
+}
+
+.vazio{
+    text-align:center;
+    color:#827783;
+    padding:25px;
+}
+
+.voltar{
+    display:block;
+    width:180px;
+    margin:30px auto;
+    text-align:center;
+    text-decoration:none;
+    background:#d985a5;
+    color:white;
+    padding:15px;
+    border-radius:14px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.voltar:hover{
+    background:#c46d91;
+}
+
+@media(max-width:700px){
+    body{
+        padding:15px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .formulario{
+        grid-template-columns:1fr;
+    }
+
+    .formulario button,
+    .grupo-servicos{
+        grid-column:auto;
+    }
+
+    .tabela{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:650px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👩‍💼 Gerenciar Funcionários</h1>
+
+    <div class="card">
+
+        <h2 id="tituloFormulario">Cadastrar Funcionário</h2>
+
+        <div class="formulario">
+
+            <input type="text" id="nome" placeholder="Nome do funcionário">
+
+            <input type="text" id="telefone" placeholder="Telefone">
+
+            <select id="status">
+                <option value="Disponível">Disponível</option>
+                <option value="Ocupado">Ocupado</option>
+            </select>
+
+            <div class="grupo-servicos">
+
+                <h3>✨ Serviços realizados</h3>
+
+                <p>Selecione todos os serviços que este profissional realiza.</p>
+
+                <div class="opcoes-servicos">
+
+                    <label class="opcao">
+                        <input type="checkbox" name="servicos" value="Cabelos">
+                        💇‍♀️ Cabelos
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" name="servicos" value="Beleza">
+                        ✨ Beleza
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" name="servicos" value="Cuidados">
+                        👑 Cuidados
+                    </label>
+
+                </div>
+            </div>
+
+            <button onclick="salvarFuncionario()" id="botaoSalvar">
+                Cadastrar Funcionário
+            </button>
+
+        </div>
+    </div>
+
+    <div class="card">
+
+        <h2>🌷 Funcionários cadastrados</h2>
+
+        <div class="tabela" id="lista"></div>
+
+    </div>
+
+    <a href="admin.html" class="voltar">Voltar</a>
+
+</div>
+
+<script>
+let funcionarios=JSON.parse(localStorage.getItem("funcionarios"))||[];
+let editando=-1;
+
+function salvarFuncionario(){
+
+    let nome=document.getElementById("nome").value.trim();
+    let telefone=document.getElementById("telefone").value.trim();
+    let status=document.getElementById("status").value;
+
+    let servicos=Array.from(
+        document.querySelectorAll('input[name="servicos"]:checked')
+    ).map(item=>item.value);
+
+    if(!nome||!telefone){
+        alert("Preencha o nome e o telefone.");
+        return;
+    }
+
+    if(servicos.length===0){
+        alert("Selecione pelo menos um serviço para o funcionário.");
+        return;
+    }
+
+    let funcionario={
+        nome,
+        telefone,
+        status,
+        servicos
+    };
+
+    if(editando===-1){
+
+        funcionarios.push(funcionario);
+
+    }else{
+
+        funcionarios[editando]={
+            ...funcionarios[editando],
+            ...funcionario
+        };
+
+        editando=-1;
+
+        document.getElementById("tituloFormulario").innerText=
+            "Cadastrar Funcionário";
+
+        document.getElementById("botaoSalvar").innerText=
+            "Cadastrar Funcionário";
+    }
+
+    localStorage.setItem("funcionarios",JSON.stringify(funcionarios));
+
+    limparFormulario();
+    mostrarFuncionarios();
+
+    alert("Funcionário salvo com sucesso!");
+}
+
+function mostrarFuncionarios(){
+
+    let lista=document.getElementById("lista");
+
+    if(funcionarios.length===0){
+        lista.innerHTML=
+            '<div class="vazio">Nenhum funcionário cadastrado.</div>';
+        return;
+    }
+
+    lista.innerHTML=`
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>Serviços</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${funcionarios.map((f,i)=>`
+                    <tr>
+                        <td>${f.nome}</td>
+                        <td>${f.telefone}</td>
+
+                        <td class="servicos-lista">
+                            ${(f.servicos||[]).join(", ")||"Não informado"}
+                        </td>
+
+                        <td class="${f.status==='Disponível'?'status-disponivel':'status-ocupado'}">
+                            ${f.status==='Disponível'?'●':'●'} ${f.status}
+                        </td>
+
+                        <td class="acoes">
+                            <button class="editar" onclick="editarFuncionario(${i})">
+                                Editar
+                            </button>
+
+                            <button class="excluir" onclick="excluirFuncionario(${i})">
+                                Excluir
+                            </button>
+                        </td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+function editarFuncionario(i){
+
+    let f=funcionarios[i];
+
+    document.getElementById("nome").value=f.nome;
+    document.getElementById("telefone").value=f.telefone;
+    document.getElementById("status").value=f.status;
+
+    document.querySelectorAll('input[name="servicos"]').forEach(item=>{
+        item.checked=(f.servicos||[]).includes(item.value);
+    });
+
+    editando=i;
+
+    document.getElementById("tituloFormulario").innerText=
+        "Editar Funcionário";
+
+    document.getElementById("botaoSalvar").innerText=
+        "Salvar Alterações";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function excluirFuncionario(i){
+
+    if(!confirm("Deseja excluir este funcionário?")) return;
+
+    funcionarios.splice(i,1);
+
+    localStorage.setItem("funcionarios",JSON.stringify(funcionarios));
+
+    mostrarFuncionarios();
+
+    if(editando===i){
+        editando=-1;
+        limparFormulario();
+    }else if(editando>i){
+        editando--;
+    }
+}
+
+function limparFormulario(){
+
+    document.getElementById("nome").value="";
+    document.getElementById("telefone").value="";
+    document.getElementById("status").value="Disponível";
+
+    document.querySelectorAll('input[name="servicos"]').forEach(item=>{
+        item.checked=false;
+    });
+}
+
+mostrarFuncionarios();
+</script>
+
+</body>
+</html>

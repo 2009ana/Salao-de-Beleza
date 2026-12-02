@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Salão de Beleza</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fff0f8, #f3e4ff, #f8edff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(163, 79, 145, .10);
+}
+
+body::before {
+    top: -120px;
+    right: -100px;
+}
+
+body::after {
+    bottom: -130px;
+    left: -100px;
+    background: rgba(189, 118, 160, .13);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    background: #ffffffed;
+    padding: 42px;
+    border-radius: 28px;
+    border: 1px solid #efd3f0;
+    box-shadow: 0 12px 35px #9c5b9b25;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    text-align: center;
+    font-size: 62px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #76166f;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #856b85;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+.campo {
+    position: relative;
+    margin-bottom: 17px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e3c5e2;
+    border-radius: 14px;
+    background: #fffaff;
+    color: #54204f;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+input::placeholder {
+    color: #a58ba4;
+}
+
+input:focus {
+    border-color: #a34f91;
+    box-shadow: 0 0 0 3px #a34f9118;
+    background: white;
+}
+
+.campo-senha input {
+    padding-right: 50px;
+}
+
+.mostrar {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    width: auto;
+    padding: 5px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.mostrar:hover {
+    background: transparent;
+    transform: translateY(-50%);
+}
+
+button.entrar {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #a34f91, #87477e);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: .3s;
+    box-shadow: 0 5px 12px #9c5b9b25;
+}
+
+button.entrar:hover {
+    background: #713b75;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.cadastro {
+    margin-top: 25px;
+    text-align: center;
+    color: #856b85;
+    font-size: 14px;
+}
+
+.cadastro a {
+    display: inline-block;
+    margin-top: 9px;
+    text-decoration: none;
+    color: #94278a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cadastro a:hover {
+    color: #64145e;
+    text-decoration: underline;
+}
+
+.mensagem {
+    display: none;
+    color: #b52d55;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+@media(max-width: 480px) {
+    .login-card {
+        padding: 32px 24px;
+    }
+
+    .logo {
+        font-size: 52px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">💇‍♀️</div>
+
+    <h1>Salão de Beleza</h1>
+
+    <p class="subtitulo">
+        Faça login para acessar sua conta
+    </p>
+
+    <form id="formLogin">
+
+        <div class="campo">
+            <input
+                type="email"
+                id="email"
+                placeholder="E-mail"
+                required>
+        </div>
+
+        <div class="campo campo-senha">
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+                required>
+
+            <button
+                type="button"
+                class="mostrar"
+                id="mostrarSenha"
+                onclick="alternarSenha()"
+                aria-label="Mostrar senha">
+                👁
+            </button>
+        </div>
+
+        <button type="submit" class="entrar" id="botaoEntrar">
+            Entrar
+        </button>
+
+        <p class="mensagem" id="mensagem"></p>
+
+    </form>
+
+    <div class="cadastro">
+        Ainda não possui uma conta?
+
+        <a href="cadastro.html">
+            Cadastre-se
+        </a>
+
+        <br><br>
+
+        Acesso do cabeleireiro?
+
+        <a onclick="acessoCabeleireiro()">
+            Acessar
+        </a>
+    </div>
+
+</div>
+
+<script>
+
+function alternarSenha() {
+    const campo = document.getElementById("senha");
+    const botao = document.getElementById("mostrarSenha");
+
+    if (campo.type === "password") {
+        campo.type = "text";
+        botao.textContent = "🙈";
+        botao.setAttribute("aria-label", "Esconder senha");
+    } else {
+        campo.type = "password";
+        botao.textContent = "👁";
+        botao.setAttribute("aria-label", "Mostrar senha");
+    }
+}
+
+document.getElementById("formLogin").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+
+    const mensagem = document.getElementById("mensagem");
+    const botao = document.getElementById("botaoEntrar");
+
+    mensagem.style.display = "none";
+    botao.disabled = true;
+    botao.textContent = "Entrando...";
+
+    try {
+
+        const resposta = await fetch("/api/Clientes/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                senha: senha
+            })
+        });
+
+        if (!resposta.ok) {
+            if (resposta.status === 401) {
+                throw new Error("E-mail ou senha incorretos.");
+            }
+
+            throw new Error("Não foi possível realizar o login.");
+        }
+
+        const cliente = await resposta.json();
+
+        localStorage.setItem("clienteLogado", JSON.stringify(cliente));
+
+        window.location.href = "usuario.html";
+
+    } catch (erro) {
+
+        mensagem.textContent = erro.message;
+        mensagem.style.display = "block";
+
+        botao.disabled = false;
+        botao.textContent = "Entrar";
+
+    }
+
+});
+
+function acessoCabeleireiro() {
+
+    const senha = prompt("Digite a senha dos cabeleireiros:");
+
+    if (senha === "salao123") {
+        window.location.href = "admin.html";
+    } else if (senha !== null) {
+        alert("Senha incorreta. Acesso negado.");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
